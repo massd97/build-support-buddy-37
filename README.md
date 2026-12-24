@@ -76,3 +76,14 @@
 - Supabase (バックエンド)
 - Google Maps API
 - Tanstack Query (データ取得)
+## ローカル開発と依存関係の管理
+
+依存関係のロックファイルは `package-lock.json`（npm）に統一しています。古い Bun ロックファイルは廃止しました。Node.js 22 以上を使用し、次のコマンドで再現可能なインストール・ビルドを実行してください。
+
+```sh
+npm ci
+npm run build
+npm audit
+```
+
+ローカル開発は `npm run dev` で起動します。開発サーバーは既定で localhost にのみバインドします。Lovable 等でのホスト開発に別のバインド設定が必要な場合は、信頼できる開発環境でアクセスを制限したうえで明示的に設定してください。
